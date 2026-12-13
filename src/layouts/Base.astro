@@ -21,8 +21,11 @@ const tituloCompleto = titulo ? `${titulo} | ${p.nome}` : `${p.nome} · ${p.prof
   </head>
   <body>
     <header class="cabecalho">
-      <div class="container">
-        <a class="marca" href="/">{p.nome}</a>
+      <div class="container-largo">
+        <a class="marca" href="/">
+          <span class="marca-nome">{p.nome}</span>
+          <span class="marca-sub">{p.profissao} · CRP {p.crp}</span>
+        </a>
       </div>
     </header>
     <main class="container">
