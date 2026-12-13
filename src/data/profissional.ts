@@ -2,7 +2,7 @@
 // Mudou algo? Edite só este arquivo.
 
 export const profissional = {
-  nome: 'Aline Saraiva Ribeiro', // proposta do briefing; confirmar com a Aline
+  nome: 'Aline Campos Ribeiro', // escolhido pela Aline em 13/12/2026
   profissao: 'Psicóloga',
   abordagem: 'Psicologia analítica (junguiana)',
   crp: '06/151486',
@@ -30,8 +30,31 @@ export const profissional = {
     { titulo: 'Especialização em Neurociência', instituicao: 'Anhanguera', exibir: false }, // aguardando decisão da Aline
     { titulo: 'Graduação em Psicologia', instituicao: 'UNISANTOS', ano: 2018, exibir: true },
   ],
+  instagram: '@alineribeiro.psi',
   sameAs: ['https://www.instagram.com/alineribeiro.psi/'],
   dominio: '', // [TEXTO PENDENTE] definido na Fase 4
 } as const;
 
 export const linkWhatsApp = `https://wa.me/${profissional.contato.whatsapp}`;
+
+export const linkInstagram = profissional.sameAs[0];
+
+const e = profissional.endereco;
+export const enderecoCompleto = `${e.rua}, ${e.bairro}, ${e.cidade}/${e.uf}, ${e.cep}`;
+export const linkMapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.local}, ${e.rua}, ${e.cidade}`)}`;
+
+// Frase-entidade (docs/02): igual em todo lugar, para Google e IAs reconhecerem a mesma pessoa.
+export const fraseEntidade =
+  `${profissional.nome} é psicóloga (CRP ${profissional.crp}) de abordagem junguiana, formada pela UNISANTOS em 2018, ` +
+  `que atende adolescentes, jovens adultos, adultos e idosos, presencialmente no Gonzaga, em Santos/SP, e online.`;
+
+// Abas do menu, na ordem em que aparecem.
+export const menu = [
+  { rotulo: 'Início', href: '/' },
+  { rotulo: 'Sobre', href: '/sobre' },
+  { rotulo: 'Abordagem junguiana', href: '/psicoterapia-junguiana' },
+  { rotulo: 'Adolescentes e jovens', href: '/terapia-para-adolescentes-e-jovens' },
+  { rotulo: 'Como funciona', href: '/como-funciona' },
+  { rotulo: 'Escritos', href: '/conteudos' },
+  { rotulo: 'Contato', href: '/contato' },
+];

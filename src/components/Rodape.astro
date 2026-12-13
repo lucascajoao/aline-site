@@ -1,5 +1,5 @@
 ---
-import { profissional as p, linkWhatsApp } from '../data/profissional';
+import { profissional as p, linkWhatsApp, linkInstagram, menu } from '../data/profissional';
 const e = p.endereco;
 ---
 <footer class="rodape">
@@ -9,7 +9,12 @@ const e = p.endereco;
     <p>Atendimento {p.atendimento.join(' e ').toLowerCase()}</p>
     <p>
       <a href={linkWhatsApp}>WhatsApp {p.contato.whatsappExibicao}</a> ·
-      <a href={`mailto:${p.contato.email}`}>{p.contato.email}</a>
+      <a href={`mailto:${p.contato.email}`}>{p.contato.email}</a> ·
+      <a href={linkInstagram}>Instagram {p.instagram}</a>
     </p>
+    <nav class="rodape-menu" aria-label="Rodapé">
+      {menu.map((m) => <a href={m.href}>{m.rotulo}</a>)}
+    </nav>
+    <p class="rodape-aviso">Este site não oferece atendimento de urgência. Em caso de crise, ligue 188 (CVV, 24 horas) ou 192 (SAMU).</p>
   </div>
 </footer>

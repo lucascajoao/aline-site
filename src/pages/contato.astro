@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { profissional as p, linkWhatsApp, linkInstagram, linkMapa, enderecoCompleto } from '../data/profissional';
+---
+<Base titulo="Contato" descricao={`Contato de ${p.nome}, psicóloga, CRP ${p.crp}, Santos/SP e online.`}>
+  <header class="cabeca-pagina">
+    <p class="chapeu">Contato</p>
+    <h1>Vamos conversar</h1>
+    <p class="lead">O primeiro contato pode ser pelo WhatsApp ou por e-mail. [TEXTO PENDENTE]</p>
+  </header>
+
+  <div class="grade">
+    <div class="cartao cartao-destaque">
+      <h3>WhatsApp</h3>
+      <p>{p.contato.whatsappExibicao}</p>
+      <a class="botao" href={linkWhatsApp}>Abrir conversa</a>
+    </div>
+    <div class="cartao">
+      <h3>E-mail</h3>
+      <p><a href={`mailto:${p.contato.email}`}>{p.contato.email}</a></p>
+    </div>
+    <div class="cartao">
+      <h3>Instagram</h3>
+      <p><a href={linkInstagram}>{p.instagram}</a></p>
+    </div>
+  </div>
+
+  <h2>Endereço</h2>
+  <p>{p.endereco.local}<br />{enderecoCompleto}</p>
+  <p><a class="botao-linha" href={linkMapa}>Ver no mapa</a></p>
+  <p>Também atendo online.</p>
+</Base>

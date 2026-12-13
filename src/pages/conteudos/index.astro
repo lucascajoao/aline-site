@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
+  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+---
+<Base titulo="Escritos e reflexões" descricao="[TEXTO PENDENTE]">
+  <header class="cabeca-pagina">
+    <p class="chapeu">Escritos</p>
+    <h1>Escritos e reflexões</h1>
+    <p class="lead">[TEXTO PENDENTE]</p>
+  </header>
+  {textos.length > 0 ? (
+    <ul class="lista-textos">
+      {textos.map((t) => (
+        <li>
+          <a href={`/conteudos/${t.id}`}>{t.data.titulo}</a>
+          <p class="meta">{t.data.tipo} · {t.data.data.toLocaleDateString('pt-BR')}</p>
+          {t.data.resumo && <p>{t.data.resumo}</p>}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="vazio">Os primeiros textos estão sendo preparados.</p>
+  )}
+</Base>

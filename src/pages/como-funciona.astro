@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { profissional as p, linkWhatsApp } from '../data/profissional';
+const faq = [
+  'Quanto tempo dura cada sessão?',
+  'Com que frequência são as sessões?',
+  'A terapia online funciona do mesmo jeito que a presencial?',
+  'Qual o valor da sessão?',
+  'Atende por convênio?',
+];
+---
+<Base titulo="Como funciona" descricao="[TEXTO PENDENTE]">
+  <header class="cabeca-pagina">
+    <p class="chapeu">Como funciona</p>
+    <h1>Como funciona a terapia</h1>
+    <p class="lead">[TEXTO PENDENTE]</p>
+  </header>
+
+  <ol class="passos">
+    <li><strong>Primeiro contato</strong>Pelo WhatsApp ou por e-mail. [TEXTO PENDENTE]</li>
+    <li><strong>Primeira conversa</strong>[TEXTO PENDENTE]</li>
+    <li><strong>Sessões</strong>[TEXTO PENDENTE]</li>
+  </ol>
+
+  <h2>Presencial ou online</h2>
+  <p>Atendo presencialmente no {p.endereco.local}, no Gonzaga, em Santos, e online. [TEXTO PENDENTE]</p>
+
+  <h2>Perguntas frequentes</h2>
+  <div class="faq">
+    {faq.map((q) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{q.startsWith('Qual o valor') ? 'O valor é informado no primeiro contato, pelo WhatsApp.' : '[TEXTO PENDENTE]'}</p>
+      </details>
+    ))}
+  </div>
+
+  <p class="acoes"><a class="botao" href={linkWhatsApp}>Conversar pelo WhatsApp</a></p>
+</Base>

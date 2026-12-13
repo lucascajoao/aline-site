@@ -11,7 +11,7 @@
 
 ## 1. Perfil do Google (impacto máximo, 2h de trabalho)
 - [ ] Categoria principal **Psicólogo**; secundárias que existirem e forem verdadeiras (ex.: Psicoterapeuta).
-- [ ] **Nome**: decisão de risco. Hoje "Psicóloga Aline Ribeiro | Analítica Junguiana em Santos" rende ranking, mas viola as diretrizes (concorrente pode denunciar → suspensão). Recomendação: **não adicionar mais nada agora**; quando o site estiver no ar e indexado, migrar para "Aline Saraiva Ribeiro – Psicóloga Junguiana" (meio-termo: nome real + descritor curto). Decisão do Lucas/Aline.
+- [ ] **Nome**: decisão de risco. Hoje "Psicóloga Aline Ribeiro | Analítica Junguiana em Santos" rende ranking, mas viola as diretrizes (concorrente pode denunciar → suspensão). Recomendação: **não adicionar mais nada agora**; quando o site estiver no ar e indexado, migrar para "Aline Campos Ribeiro – Psicóloga Junguiana" (meio-termo: nome real + descritor curto). Decisão do Lucas/Aline.
 - [ ] Descrição (750 caracteres) escrita à mão, com a frase-entidade, público, Gonzaga, online.
 - [ ] **Serviços** cadastrados um a um, com descrição: Psicoterapia para adolescentes · para jovens adultos · para adultos · para idosos · Atendimento online.
 - [ ] Atributos: atendimento online, agendamento, acessibilidade (se houver).
@@ -26,7 +26,7 @@ Mesmo nome, CRP, endereço, telefone e link em todos:
 - [ ] **Bing Places** — o ChatGPT busca via Bing. Quase ninguém cadastra. Alavanca barata para GEO.
 - [ ] **Apple Business Connect** — Apple Maps / Siri.
 - [ ] **Doctoralia** (perfil gratuito) — é onde a busca de Santos está.
-- [ ] Instagram, Facebook (página), LinkedIn — mesmo nome "Aline Saraiva Ribeiro".
+- [ ] Instagram, Facebook (página), LinkedIn — mesmo nome "Aline Campos Ribeiro".
 - [ ] Site do **Santo Yoga**: pedir página/menção "Psicóloga parceira" com link → backlink local + endereço confirmado.
 
 ## 3. Autoridade local (links que valem ouro)

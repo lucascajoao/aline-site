@@ -1,4 +1,4 @@
-# Site Aline Saraiva Ribeiro — Psicóloga junguiana (Santos/SP)
+# Site Aline Campos Ribeiro — Psicóloga junguiana (Santos/SP)
 
 Site institucional estático. Objetivo: SEO local + GEO (ser citada por IAs), sem anúncio pago.
 

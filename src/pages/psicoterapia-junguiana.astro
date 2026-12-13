@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { profissional as p, linkWhatsApp } from '../data/profissional';
+const perguntas = [
+  'O que é psicologia analítica?',
+  'Como é uma sessão de psicoterapia junguiana?',
+  'Qual a diferença entre psicologia analítica e psicanálise?',
+  'Como os sonhos entram na terapia?',
+  'Quanto tempo dura a terapia junguiana?',
+];
+---
+<Base titulo="Psicoterapia junguiana" descricao="[TEXTO PENDENTE]">
+  <header class="cabeca-pagina">
+    <p class="chapeu">Abordagem</p>
+    <h1>Psicoterapia junguiana</h1>
+    <p class="lead">[TEXTO PENDENTE] Resposta direta em duas frases: o que é a abordagem.</p>
+  </header>
+
+  {perguntas.map((q) => (
+    <section>
+      <h2>{q}</h2>
+      <p>[TEXTO PENDENTE]</p>
+    </section>
+  ))}
+
+  <p class="acoes"><a class="botao" href={linkWhatsApp}>Conversar pelo WhatsApp</a></p>
+  <p class="autor">Texto de {p.nome}, psicóloga, CRP {p.crp}. Atualizado em [DATA PENDENTE].</p>
+</Base>

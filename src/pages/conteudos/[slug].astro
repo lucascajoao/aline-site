@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { profissional as p } from '../../data/profissional';
+
+export async function getStaticPaths() {
+  const textos = await getCollection('conteudos', (t) => !t.data.rascunho);
+  return textos.map((t) => ({ params: { slug: t.id }, props: { t } }));
+}
+const { t } = Astro.props;
+const { Content } = await render(t);
+---
+<Base titulo={t.data.titulo} descricao={t.data.resumo || t.data.titulo}>
+  <header class="cabeca-pagina">
+    <p class="chapeu">{t.data.tipo}</p>
+    <h1>{t.data.titulo}</h1>
+    <p class="meta">{t.data.data.toLocaleDateString('pt-BR')}</p>
+  </header>
+  <article><Content /></article>
+  <p class="autor">Texto de {p.nome}, psicóloga, CRP {p.crp}.</p>
+</Base>

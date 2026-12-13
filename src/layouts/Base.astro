@@ -2,10 +2,13 @@
 import '../styles/tokens.css';
 import '../styles/base.css';
 import Rodape from '../components/Rodape.astro';
-import { profissional as p } from '../data/profissional';
+import Marca from '../components/Marca.astro';
+import { profissional as p, menu, linkWhatsApp } from '../data/profissional';
 
-interface Props { titulo?: string; descricao?: string }
-const { titulo, descricao = '[TEXTO PENDENTE]' } = Astro.props;
+interface Props { titulo?: string; descricao?: string; largo?: boolean }
+const { titulo, descricao = '[TEXTO PENDENTE]', largo = false } = Astro.props;
+const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
+const ativo = (href: string) => (href === '/' ? atual === '/' : atual.startsWith(href));
 const tituloCompleto = titulo ? `${titulo} | ${p.nome}` : `${p.nome} · ${p.profissao} · CRP ${p.crp}`;
 ---
 <!doctype html>
@@ -21,16 +24,36 @@ const tituloCompleto = titulo ? `${titulo} | ${p.nome}` : `${p.nome} · ${p.prof
   </head>
   <body>
     <header class="cabecalho">
-      <div class="container-largo">
+      <div class="container-largo cabecalho-linha">
         <a class="marca" href="/">
-          <span class="marca-nome">{p.nome}</span>
-          <span class="marca-sub">{p.profissao} · CRP {p.crp}</span>
+          <Marca />
+          <span>
+            <span class="marca-nome">{p.nome}</span>
+            <span class="marca-sub">{p.profissao} · CRP {p.crp}</span>
+          </span>
         </a>
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <nav id="menu" class="menu" aria-label="Principal">
+          <ul>
+            {menu.map((m) => (
+              <li><a href={m.href} aria-current={ativo(m.href) ? 'page' : undefined}>{m.rotulo}</a></li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </header>
-    <main class="container">
+    <main class:list={[largo ? 'principal-largo' : 'container']}>
       <slot />
     </main>
     <Rodape />
+    <a class="whatsapp-fixo" href={linkWhatsApp}>WhatsApp</a>
+    <script>
+      const b = document.querySelector('.menu-botao');
+      b?.addEventListener('click', () => {
+        const aberto = b.getAttribute('aria-expanded') === 'true';
+        b.setAttribute('aria-expanded', String(!aberto));
+        document.querySelector('.menu')?.classList.toggle('aberto', !aberto);
+      });
+    </script>
   </body>
 </html>

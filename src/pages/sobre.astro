@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { profissional as p, fraseEntidade, enderecoCompleto } from '../data/profissional';
+const formacao = p.formacao.filter((f) => f.exibir);
+---
+<Base titulo="Sobre" descricao={fraseEntidade}>
+  <header class="cabeca-pagina">
+    <p class="chapeu">Sobre</p>
+    <h1>{p.nome}</h1>
+    <p class="lead">{fraseEntidade}</p>
+  </header>
+
+  <h2>Dados profissionais</h2>
+  <dl class="fatos">
+    <dt>Profissão</dt><dd>{p.profissao}</dd>
+    <dt>Registro</dt><dd>CRP {p.crp}</dd>
+    <dt>Abordagem</dt><dd>{p.abordagem}</dd>
+    <dt>Atendo</dt><dd>{p.publico.foco}, {p.publico.tambem.join(' e ').toLowerCase()}</dd>
+    <dt>Modalidades</dt><dd>{p.atendimento.join(' e ')}</dd>
+    <dt>Local</dt><dd>{p.endereco.local}, {enderecoCompleto}</dd>
+  </dl>
+
+  <h2>Formação</h2>
+  <ul>
+    {formacao.map((f) => <li>{f.titulo} — {f.instituicao}{'ano' in f ? `, ${f.ano}` : ''}</li>)}
+  </ul>
+
+  <h2>Trajetória</h2>
+  <p>[TEXTO PENDENTE]</p>
+
+  <h2>Por que a abordagem junguiana</h2>
+  <p>[TEXTO PENDENTE]</p>
+</Base>

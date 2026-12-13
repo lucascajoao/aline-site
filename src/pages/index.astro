@@ -1,9 +1,111 @@
 ---
 import Base from '../layouts/Base.astro';
-import { linkWhatsApp } from '../data/profissional';
+import { getCollection } from 'astro:content';
+import { profissional as p, linkWhatsApp, linkInstagram, linkMapa, fraseEntidade, enderecoCompleto } from '../data/profissional';
+
+const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
+  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
+  .slice(0, 3);
 ---
-<Base>
-  <h1>[TEXTO PENDENTE]</h1>
-  <p>[TEXTO PENDENTE]</p>
-  <p><a class="botao" href={linkWhatsApp}>Conversar pelo WhatsApp</a></p>
+<Base largo descricao={fraseEntidade}>
+  <section class="container-largo hero">
+    <div>
+      <p class="chapeu">Psicóloga · abordagem junguiana · Santos/SP e online</p>
+      <h1>Psicoterapia junguiana em Santos e online</h1>
+      <p class="lead">{fraseEntidade}</p>
+      <div class="acoes">
+        <a class="botao" href={linkWhatsApp}>Conversar pelo WhatsApp</a>
+        <a class="botao-linha" href="/como-funciona">Como funciona</a>
+      </div>
+    </div>
+    <div class="foto-pendente" role="img" aria-label="Espaço para a foto da Aline">[FOTO PENDENTE]<br />retrato da Aline, luz natural</div>
+  </section>
+
+  <section class="secao secao-areia">
+    <div class="container-largo">
+      <p class="chapeu">Para quem</p>
+      <h2>Quem eu atendo</h2>
+      <div class="grade">
+        <article class="cartao cartao-destaque">
+          <h3>Adolescentes</h3>
+          <p>[TEXTO PENDENTE]</p>
+          <a href="/terapia-para-adolescentes-e-jovens">Terapia na adolescência</a>
+        </article>
+        <article class="cartao cartao-destaque">
+          <h3>Jovens adultos</h3>
+          <p>[TEXTO PENDENTE]</p>
+          <a href="/terapia-para-adolescentes-e-jovens#jovens-adultos">Terapia para jovens adultos</a>
+        </article>
+        <article class="cartao">
+          <h3>Adultos e idosos</h3>
+          <p>[TEXTO PENDENTE]</p>
+          <a href="/como-funciona">Como funciona</a>
+        </article>
+      </div>
+      <p class="meta" style="margin-top:1.5rem">Não atendo crianças.</p>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container-largo duas-colunas">
+      <div>
+        <p class="chapeu">A abordagem</p>
+        <h2>O que é a psicoterapia junguiana</h2>
+      </div>
+      <div>
+        <p>[TEXTO PENDENTE]</p>
+        <a class="botao-linha" href="/psicoterapia-junguiana">Entender a abordagem</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao-areia">
+    <div class="container-largo">
+      <p class="chapeu">Como funciona</p>
+      <h2>Do primeiro contato às sessões</h2>
+      <ol class="passos">
+        <li><strong>Primeiro contato</strong>Você me chama pelo WhatsApp ou por e-mail. [TEXTO PENDENTE]</li>
+        <li><strong>Primeira conversa</strong>[TEXTO PENDENTE]</li>
+        <li><strong>Sessões</strong>Presenciais no Gonzaga, em Santos, ou online. [TEXTO PENDENTE]</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container-largo">
+      <p class="chapeu">Escritos e reflexões</p>
+      <h2>Para ler com calma</h2>
+      {textos.length > 0 ? (
+        <ul class="lista-textos">
+          {textos.map((t) => (
+            <li>
+              <a href={`/conteudos/${t.id}`}>{t.data.titulo}</a>
+              <p class="meta">{t.data.tipo} · {t.data.data.toLocaleDateString('pt-BR')}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="vazio">Os primeiros textos estão sendo preparados. [TEXTO PENDENTE]</p>
+      )}
+      <p><a href="/conteudos">Ver todos os escritos</a></p>
+    </div>
+  </section>
+
+  <section class="secao secao-areia">
+    <div class="container-largo duas-colunas">
+      <div>
+        <p class="chapeu">Onde</p>
+        <h2>Santo Yoga, no Gonzaga</h2>
+        <p>{enderecoCompleto}</p>
+        <p>Atendimento também online.</p>
+        <a class="botao-linha" href={linkMapa}>Ver no mapa</a>
+      </div>
+      <div>
+        <p class="chapeu">Instagram</p>
+        <h2>{p.instagram}</h2>
+        <p>[TEXTO PENDENTE]</p>
+        <a class="botao-linha" href={linkInstagram}>Abrir o Instagram</a>
+      </div>
+    </div>
+  </section>
 </Base>

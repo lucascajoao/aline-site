@@ -30,7 +30,7 @@
 ## Pendências
 | Item | Valor |
 |---|---|
-| Nome profissional definitivo | proposta: **Aline Saraiva Ribeiro** |
+| Nome profissional definitivo | **Aline Campos Ribeiro** (escolha da Aline, 13/12/2026) |
 | Público | **foco em adolescentes e jovens adultos**; também adultos em geral e terceira idade. **Não atende crianças** |
 | Formação | Pós lato sensu em Psicologia Analítica (junguiana) — **UNIMES** (Santos), com Marisa Catapretta · Especialização em Neurociência (instituição online — **confirmar nome**) · Graduação em Psicologia — **UNISANTOS, 2018** |
 | Contato preferido (WhatsApp, e-mail) | ? |

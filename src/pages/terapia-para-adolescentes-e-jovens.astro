@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { profissional as p, linkWhatsApp } from '../data/profissional';
+const faq = [
+  'Com que idade o adolescente pode começar terapia?',
+  'Os pais participam das sessões?',
+  'Como funciona o sigilo na terapia do adolescente?',
+  'E se o adolescente não quiser ir à terapia?',
+];
+---
+<Base titulo="Terapia para adolescentes e jovens adultos em Santos" descricao="[TEXTO PENDENTE]">
+  <header class="cabeca-pagina">
+    <p class="chapeu">Adolescentes e jovens adultos</p>
+    <h1>Terapia para adolescentes e jovens adultos em Santos e online</h1>
+    <p class="lead">[TEXTO PENDENTE] Resposta direta em duas frases.</p>
+  </header>
+
+  <h2>Adolescentes</h2>
+  <p>[TEXTO PENDENTE]</p>
+
+  <h2 id="jovens-adultos">Jovens adultos</h2>
+  <p>[TEXTO PENDENTE]</p>
+
+  <h2>Como funciona comigo</h2>
+  <ul>
+    <li>Sessões presenciais no Gonzaga, em Santos, ou online.</li>
+    <li>Duração da sessão: [TEXTO PENDENTE]</li>
+    <li>Primeiro contato pelo WhatsApp ou e-mail.</li>
+  </ul>
+
+  <h2>Perguntas frequentes</h2>
+  <div class="faq">
+    {faq.map((q) => (
+      <details><summary>{q}</summary><p>[TEXTO PENDENTE]</p></details>
+    ))}
+  </div>
+
+  <p class="acoes"><a class="botao" href={linkWhatsApp}>Conversar pelo WhatsApp</a></p>
+  <p class="autor">Texto de {p.nome}, psicóloga, CRP {p.crp}. Atualizado em [DATA PENDENTE].</p>
+</Base>

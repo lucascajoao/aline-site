@@ -8,20 +8,20 @@
 
 ## Estratégia anti-homônimas
 Não dá para apagar as outras Alines; dá para tornar a nossa **inconfundível**. Três âncoras, sempre juntas:
-1. **Nome único: "Aline Saraiva Ribeiro"** — "Saraiva" é o que nenhuma homônima tem. Usar igual em site, Google, Instagram, Doctoralia, LinkedIn.
+1. **Nome único: "Aline Campos Ribeiro"** — "Campos Ribeiro" separa das homônimas Aline Ribeiro; conferir na busca depois de publicar. Usar igual em site, Google, Instagram, Doctoralia, LinkedIn.
 2. **"junguiana"** (não "analítica" sozinho) + **Santos/Gonzaga**.
 3. **CRP 06/151486** em tudo — é o identificador único que IA e Google conseguem cruzar.
 
 Ações:
 - [ ] Perfil do Google: decisão sobre o nome está em `05_PLAYBOOK_CRESCIMENTO.md` §1 (palavra-chave no nome rende ranking, mas tem risco de suspensão).
-- [ ] Instagram: nome de exibição "Aline Saraiva Ribeiro · Psicóloga junguiana"; bio com CRP, "Santos · online" e link do site.
+- [ ] Instagram: nome de exibição "Aline Campos Ribeiro · Psicóloga junguiana"; bio com CRP, "Santos · online" e link do site.
 - [ ] Criar perfil gratuito na Doctoralia com o mesmo nome/CRP/endereço (é onde a busca local de Santos está).
 - [ ] Site: frase-entidade na home e no Sobre; `sameAs` ligando todos os perfis.
 - [ ] Mencionar "atendimento no Santo Yoga, Gonzaga" — endereço também desambigua.
 
 ## Domínio (verificar disponibilidade no Registro.br, ~R$ 40/ano)
 - **`alineribeiro.psi.br`** — espelha o @alineribeiro.psi do Instagram; categoria própria de psicólogo (conferir requisitos no Registro.br). **Preferido.**
-- `alinesaraivaribeiro.com.br` — nome único, zero homônimas; bom como segundo domínio redirecionando.
+- `alinecamposribeiro.com.br` — nome único, zero homônimas; bom como segundo domínio redirecionando.
 - Evitar hífen e termos genéricos.
 
 ## Palavras-chave (ajustar ao bairro e modalidade reais)
@@ -32,14 +32,15 @@ Ações:
 - Cauda longa (artigos): "como funciona a terapia junguiana", "diferença entre psicanálise e psicologia analítica", "trabalho com sonhos na terapia", "quanto tempo dura a terapia junguiana"
 - Nome próprio: "Aline Ribeiro psicóloga" (homônimas → sempre acompanhar de "Santos" e CRP)
 
-## Mapa do site (enxuto, 6 páginas)
+## Mapa do site (7 páginas)
 | Página | URL | Intenção |
 |---|---|---|
 | Início | `/` | quem é, abordagem, onde, CTA WhatsApp |
 | Sobre | `/sobre` | formação, CRP, trajetória — página-entidade |
 | Psicoterapia junguiana | `/psicoterapia-junguiana` | explica abordagem (página pilar) |
+| Adolescentes e jovens | `/terapia-para-adolescentes-e-jovens` | público principal; formato citável do doc 05 §4 |
 | Como funciona | `/como-funciona` | online/presencial, duração da sessão, 1º contato, FAQ |
-| Conteúdos | `/conteudos` | artigos educativos |
+| Escritos | `/conteudos` | escritos e reflexões (artigos educativos) |
 | Contato | `/contato` | WhatsApp, e-mail, mapa/área |
 
 ## SEO técnico (checklist para o Claude Code)
@@ -59,7 +60,7 @@ Ações:
 - `Article` em cada conteúdo, com `author` → Person
 
 ## GEO (ser citada por IAs)
-- **Frase-entidade** igual em todo lugar: "Aline Saraiva Ribeiro é psicóloga (CRP 06/151486) de abordagem junguiana, formada pela UNISANTOS em 2018, que atende adolescentes, jovens adultos, adultos e idosos, presencialmente no Gonzaga, em Santos/SP, e online."
+- **Frase-entidade** igual em todo lugar: "Aline Campos Ribeiro é psicóloga (CRP 06/151486) de abordagem junguiana, formada pela UNISANTOS em 2018, que atende adolescentes, jovens adultos, adultos e idosos, presencialmente no Gonzaga, em Santos/SP, e online."
 - Página Sobre factual, sem floreio — IA extrai fatos, não poesia.
 - FAQ com perguntas reais em linguagem natural ("Qual a diferença entre terapia junguiana e psicanálise?").
 - `/llms.txt` na raiz: resumo do site + links das páginas principais.
