@@ -2,27 +2,41 @@
 import Base from '../layouts/Base.astro';
 import { profissional as p, linkWhatsApp } from '../data/profissional';
 const perguntas = [
-  'O que é psicologia analítica?',
-  'Como é uma sessão de psicoterapia junguiana?',
-  'Qual a diferença entre psicologia analítica e psicanálise?',
-  'Como os sonhos entram na terapia?',
-  'Quanto tempo dura a terapia junguiana?',
+  { q: 'O que é psicologia analítica?', r: [
+    'É a escola de psicologia criada por Carl Gustav Jung (1875–1961), psiquiatra suíço que trabalhou com Freud no início da carreira e depois seguiu um caminho próprio.',
+    'Ela estuda a personalidade como um todo, incluindo o que não percebemos de imediato, que Jung chamou de inconsciente. Um conceito central é o de individuação: o processo de cada pessoa se tornar mais ela mesma ao longo da vida.',
+  ] },
+  { q: 'Como é uma sessão de psicoterapia junguiana?', r: [
+    'É uma conversa. Você fala do que está vivendo, e eu acompanho, pergunto e proponho reflexões.',
+    'Quando faz sentido, trabalhamos também com sonhos, desenhos, histórias ou imagens que tenham significado para você. Não há receita: o processo se adapta a cada pessoa.',
+  ] },
+  { q: 'Qual a diferença entre psicologia analítica e psicanálise?', r: [
+    'As duas nasceram próximas e se separaram cedo. A psicanálise, de Freud, dá grande peso à infância e à sexualidade na formação dos conflitos.',
+    'A psicologia analítica, de Jung, amplia esse olhar: considera também imagens comuns a toda a humanidade, os arquétipos, e entende o sofrimento também como algo que aponta para um caminho de desenvolvimento. Na prática, as duas valorizam a escuta e os sonhos.',
+  ] },
+  { q: 'Como os sonhos entram na terapia?', r: [
+    'Para Jung, o sonho mostra a situação interna da pessoa de forma simbólica. Na terapia, ele não é traduzido por um dicionário de símbolos: é compreendido a partir da sua vida e das associações que você faz.',
+    'Trazer sonhos não é obrigatório.',
+  ] },
+  { q: 'Quanto tempo dura a terapia junguiana?', r: [
+    'Não existe prazo fixo. Algumas pessoas vêm por um período mais curto, para atravessar um momento específico. Outras seguem por mais tempo. Isso é conversado ao longo do processo.',
+  ] },
 ];
 ---
 <Base titulo="Psicoterapia junguiana em Santos e online" descricao={`O que é a psicoterapia junguiana (psicologia analítica) e como funciona, com ${p.nome}, psicóloga (CRP ${p.crp}), em Santos/SP e online.`}>
   <header class="cabeca-pagina">
     <p class="chapeu">Abordagem</p>
     <h1>Psicoterapia junguiana</h1>
-    <p class="lead">[TEXTO PENDENTE] Resposta direta em duas frases: o que é a abordagem.</p>
+    <p class="lead">A psicoterapia junguiana é a prática clínica da psicologia analítica, desenvolvida por Carl Gustav Jung. Nela, conversamos sobre a vida e as relações e também sobre sonhos e imagens, para compreender o que se passa por dentro.</p>
   </header>
 
-  {perguntas.map((q) => (
+  {perguntas.map((i) => (
     <section>
-      <h2>{q}</h2>
-      <p>[TEXTO PENDENTE]</p>
+      <h2>{i.q}</h2>
+      {i.r.map((par) => <p>{par}</p>)}
     </section>
   ))}
 
   <p class="acoes"><a class="botao" href={linkWhatsApp}>Conversar pelo WhatsApp</a></p>
-  <p class="autor">Texto de {p.nome}, psicóloga, CRP {p.crp}. Atualizado em [DATA PENDENTE].</p>
+  <p class="autor">Texto de {p.nome}, psicóloga, CRP {p.crp}. Atualizado em dezembro de 2026.</p>
 </Base>

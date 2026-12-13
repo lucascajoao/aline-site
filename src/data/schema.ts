@@ -50,7 +50,7 @@ export const schemaConsultorio = (site: string) => ({
 
 // FAQPage só com perguntas já respondidas (respostas pendentes não entram no Google).
 export const schemaFaq = (itens: { pergunta: string; resposta: string }[]) => {
-  const respondidas = itens.filter((i) => !i.resposta.includes('PENDENTE'));
+  const respondidas = itens.filter((i) => !/PENDENTE|CONFIRMAR/.test(i.resposta));
   if (respondidas.length === 0) return [];
   return [{
     '@type': 'FAQPage',
