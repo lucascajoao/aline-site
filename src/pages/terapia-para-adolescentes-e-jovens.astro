@@ -1,43 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
+import Paragrafos from '../components/Paragrafos.astro';
+import { carregarPagina } from '../data/textos';
 import { profissional as p, linkWhatsApp } from '../data/profissional';
 import { schemaFaq } from '../data/schema';
-const faq = [
-  { pergunta: 'Com que idade o adolescente pode começar terapia?', resposta: 'Atendo a partir da adolescência [CONFIRMAR: idade mínima]. Para menores de 18 anos, o atendimento precisa da autorização de pelo menos um dos responsáveis, como prevê o Código de Ética do psicólogo.' },
-  { pergunta: 'Os pais participam das sessões?', resposta: 'Os responsáveis participam do primeiro contato e, quando necessário, de conversas combinadas ao longo do processo. As sessões em si são do adolescente. [CONFIRMAR: como a Aline trabalha com os pais]' },
-  { pergunta: 'Como funciona o sigilo na terapia do adolescente?', resposta: 'O que o adolescente fala na sessão fica entre nós. Aos responsáveis, comunico só o estritamente necessário para proteger o adolescente, como prevê o Código de Ética do psicólogo, e sempre conversando antes com ele.' },
-  { pergunta: 'E se o adolescente não quiser ir à terapia?', resposta: 'É comum, e forçar costuma não ajudar. Uma possibilidade é vir a uma primeira conversa só para conhecer, sem compromisso de continuar. Também posso conversar antes com os responsáveis sobre como fazer esse convite.' },
-];
+const t = await carregarPagina('adolescentes');
+const faq = t.perguntas('perguntas');
 ---
-<Base titulo="Terapia para adolescentes e jovens adultos em Santos" descricao={`Psicoterapia junguiana para adolescentes e jovens adultos com ${p.nome}, psicóloga (CRP ${p.crp}), no Gonzaga, em Santos/SP, e online.`} schema={schemaFaq(faq)}>
+<Base titulo="Terapia para adolescentes e jovens adultos em Santos" descricao={`Psicoterapia junguiana para adolescentes e jovens adultos com ${p.nome}, psicóloga (CRP ${p.crp}), no Gonzaga, em Santos/SP, e online.`} schema={schemaFaq(faq.map((i) => ({ pergunta: i.pergunta, resposta: i.resposta })))}>
   <header class="cabeca-pagina">
     <p class="chapeu">Adolescentes e jovens adultos</p>
     <h1>Terapia para adolescentes e jovens adultos em Santos e online</h1>
-    <p class="lead">Atendo adolescentes e jovens adultos presencialmente no Gonzaga, em Santos, e online. A terapia é um espaço com sigilo para falar do que está sendo vivido, no ritmo de cada um.</p>
+    <Paragrafos texto={t.texto('abertura')} classe="lead" />
   </header>
 
   <h2>Adolescentes</h2>
-  <p>A adolescência traz mudanças rápidas: no corpo, nas amizades, na relação com a família, na escola e no jeito de se ver. Às vezes é difícil colocar isso em palavras em casa.</p>
-  <p>Na terapia, o adolescente tem um lugar próprio, onde pode falar com liberdade e ser escutado sem julgamento.</p>
+  <Paragrafos texto={t.texto('adolescentes')} />
 
   <h2 id="jovens-adultos">Jovens adultos</h2>
-  <p>Entre os vinte e poucos e os trinta anos vêm escolhas importantes: curso, trabalho, relacionamentos, sair de casa. É comum sentir que todos esperam algo e não saber bem o que se quer.</p>
-  <p>A terapia é um espaço para pensar essas escolhas a partir da sua própria história.</p>
+  <Paragrafos texto={t.texto('jovens')} />
 
   <h2>Como funciona comigo</h2>
   <ul>
     <li>Sessões presenciais no Gonzaga, em Santos, ou online.</li>
-    <li>Duração da sessão: [CONFIRMAR: por exemplo, 50 minutos]</li>
+    <li>Duração da sessão: {t.texto('duracao')}</li>
     <li>Primeiro contato pelo WhatsApp ou e-mail.</li>
   </ul>
 
   <h2>Perguntas frequentes</h2>
   <div class="faq">
     {faq.map((i) => (
-      <details><summary>{i.pergunta}</summary><p>{i.resposta}</p></details>
+      <details><summary>{i.pergunta}</summary><Paragrafos texto={i.resposta} /></details>
     ))}
   </div>
 
   <p class="acoes"><a class="botao" href={linkWhatsApp}>Conversar pelo WhatsApp</a></p>
-  <p class="autor">Texto de {p.nome}, psicóloga, CRP {p.crp}. Atualizado em dezembro de 2026.</p>
+  <p class="autor">Texto de {p.nome}, psicóloga, CRP {p.crp}.</p>
 </Base>

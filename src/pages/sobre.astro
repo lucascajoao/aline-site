@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import Paragrafos from '../components/Paragrafos.astro';
+import { carregarPagina } from '../data/textos';
 import { profissional as p, fraseEntidade, enderecoCompleto } from '../data/profissional';
+const t = await carregarPagina('sobre');
 const formacao = p.formacao.filter((f) => f.exibir);
 ---
 <Base titulo="Sobre: formação e trajetória" descricao={`Formação, CRP ${p.crp} e dados profissionais de ${p.nome}, psicóloga junguiana no Gonzaga, em Santos/SP, e online.`}>
@@ -26,9 +29,8 @@ const formacao = p.formacao.filter((f) => f.exibir);
   </ul>
 
   <h2>Trajetória</h2>
-  <p>Me formei em Psicologia pela UNISANTOS em 2018. Depois fiz pós-graduação (especialização) em Psicologia Analítica pela UNIMES, em Santos.</p>
-  <p>Hoje atendo no Santo Yoga, no Gonzaga, e online. [CONFIRMAR: outras experiências, como estágios, instituições e desde quando atende em consultório]</p>
+  <Paragrafos texto={t.texto('trajetoria')} />
 
   <h2>Por que a abordagem junguiana</h2>
-  <p>A abordagem junguiana olha para a pessoa inteira: a história, as relações e também as imagens e sonhos que acompanham cada fase da vida. É um trabalho sem pressa, que respeita o tempo de cada um. [CONFIRMAR: reescrever com as palavras da Aline]</p>
+  <Paragrafos texto={t.texto('porque')} />
 </Base>

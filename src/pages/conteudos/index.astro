@@ -1,23 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import Paragrafos from '../../components/Paragrafos.astro';
+import { carregarPagina, listarEscritos, dataBR } from '../../data/textos';
 import { profissional as p } from '../../data/profissional';
-const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
-  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+const t = await carregarPagina('escritos');
+const textos = await listarEscritos();
 ---
 <Base titulo="Escritos e reflexões" descricao={`Escritos e reflexões de ${p.nome}, psicóloga junguiana (CRP ${p.crp}) em Santos/SP.`}>
   <header class="cabeca-pagina">
     <p class="chapeu">Escritos</p>
     <h1>Escritos e reflexões</h1>
-    <p class="lead">Textos curtos sobre psicologia analítica, adolescência e vida adulta, para ler com calma.</p>
+    <Paragrafos texto={t.texto('abertura')} classe="lead" />
   </header>
   {textos.length > 0 ? (
     <ul class="lista-textos">
-      {textos.map((t) => (
+      {textos.map((e) => (
         <li>
-          <a href={`/conteudos/${t.id}`}>{t.data.titulo}</a>
-          <p class="meta">{t.data.tipo} · {t.data.data.toLocaleDateString('pt-BR')}</p>
-          {t.data.resumo && <p>{t.data.resumo}</p>}
+          <a href={`/conteudos/${e.slug}`}>{e.titulo}</a>
+          <p class="meta">{e.tipo} · {dataBR(e.data)}</p>
+          {e.resumo && <p>{e.resumo}</p>}
         </li>
       ))}
     </ul>

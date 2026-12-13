@@ -1,0 +1,388 @@
+---
+// Painel da Aline: login com e-mail e senha (Supabase), edição dos textos, fotos e escritos.
+// A página é sempre a mesma; o login e os dados acontecem no navegador.
+// A segurança está no banco (RLS): sem estar na tabela "admins", nada é salvo.
+export const prerender = true;
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import { profissional as p } from '../../data/profissional';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Painel · {p.nome}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" />
+    <style>
+      .adm { max-width: 60rem; margin: 0 auto; padding: 1.5rem; width: 100%; }
+      .adm-topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--cor-neutra); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+      .adm-topo h1 { font-size: 1.4rem; margin: 0; }
+      .caixa { background: #fff; border: 1px solid var(--cor-neutra); border-radius: 8px; padding: 1.5rem; max-width: 26rem; margin: 3rem auto; }
+      .caixa h2 { margin-top: 0; font-size: 1.4rem; }
+      label { display: block; font-weight: 600; margin: 1rem 0 0.35rem; }
+      .ajuda { font-size: 0.85rem; opacity: 0.8; margin: 0.2rem 0 0.4rem; font-weight: 400; }
+      input[type=text], input[type=email], input[type=password], input[type=date], textarea, select {
+        width: 100%; font: inherit; font-size: 1rem; padding: 0.6rem 0.7rem; border: 1px solid #c9bfae; border-radius: 6px; background: #fff; color: var(--cor-texto);
+      }
+      textarea { min-height: 6rem; resize: vertical; line-height: 1.5; }
+      button { font: inherit; cursor: pointer; border-radius: 6px; padding: 0.6rem 1.1rem; border: 1px solid var(--cor-primaria); background: #fff; color: var(--cor-primaria); }
+      button.principal { background: var(--cor-primaria); color: var(--cor-fundo); }
+      button.perigo { border-color: #9b2c2c; color: #9b2c2c; }
+      button:disabled { opacity: 0.6; cursor: wait; }
+      .abas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+      .abas button[aria-pressed=true] { background: var(--cor-primaria); color: var(--cor-fundo); }
+      .linha-acoes { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-top: 1.5rem; position: sticky; bottom: 0; background: var(--cor-fundo); padding: 0.75rem 0; border-top: 1px solid var(--cor-neutra); }
+      .status { font-size: 0.95rem; }
+      .status.erro { color: #9b2c2c; }
+      .aviso { background: #fff7e6; border: 1px solid #e8c88a; border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.95rem; margin: 1rem 0; }
+      .pergunta { border: 1px solid var(--cor-neutra); border-radius: 6px; padding: 0.5rem 1rem 1rem; margin: 0.75rem 0; background: #fff; }
+      .previa { max-width: 12rem; border-radius: 6px; display: block; margin: 0.5rem 0; }
+      .lista-adm { list-style: none; padding: 0; }
+      .lista-adm li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--cor-neutra); }
+      .etiqueta { font-size: 0.8rem; padding: 0.1rem 0.5rem; border-radius: 99px; background: var(--cor-neutra); }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="adm">
+      <header class="adm-topo">
+        <h1>Painel do site · {p.nome}</h1>
+        <div id="topo-acoes" hidden>
+          <a href="/" target="_blank" rel="noopener">Ver o site</a> ·
+          <button type="button" id="sair">Sair</button>
+        </div>
+      </header>
+
+      <p id="carregando">Carregando…</p>
+
+      <form id="tela-login" class="caixa" hidden>
+        <h2>Entrar</h2>
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="username" required />
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" required />
+        <div class="linha-acoes" style="position:static;border:0">
+          <button class="principal" type="submit">Entrar</button>
+          <button type="button" id="esqueci">Esqueci a senha</button>
+        </div>
+        <p class="status" id="status-login" role="status"></p>
+      </form>
+
+      <form id="tela-senha" class="caixa" hidden>
+        <h2>Criar sua senha</h2>
+        <p class="ajuda">Use pelo menos 8 caracteres. Só você vai saber esta senha.</p>
+        <label for="nova-senha">Nova senha</label>
+        <input id="nova-senha" type="password" autocomplete="new-password" minlength="8" required />
+        <label for="nova-senha-2">Repita a senha</label>
+        <input id="nova-senha-2" type="password" autocomplete="new-password" minlength="8" required />
+        <div class="linha-acoes" style="position:static;border:0"><button class="principal" type="submit">Salvar senha</button></div>
+        <p class="status" id="status-senha" role="status"></p>
+      </form>
+
+      <section id="tela-negado" class="caixa" hidden>
+        <h2>Sem permissão</h2>
+        <p>Esta conta entrou, mas não tem permissão para editar o site. Fale com o Lucas.</p>
+      </section>
+
+      <section id="tela-painel" hidden>
+        <div class="aviso">
+          Antes de salvar, confira o checklist do CRP: sem promessa de resultado, sem preço, sem "especialista",
+          sem depoimentos, nada místico. Textos longos: separe os parágrafos com uma linha em branco.
+          O que você salva aparece no site em até 1 minuto.
+        </div>
+        <nav class="abas" id="abas" aria-label="Partes do site"></nav>
+        <div id="editor"></div>
+      </section>
+    </div>
+
+    <script>
+      import { criarCliente } from '../../data/supabase';
+      import { paginasEditaveis, type Campo, type Pergunta } from '../../data/campos';
+
+      // Links de convite e de "esqueci a senha" chegam com informações depois do "#".
+      const dadosLink = new URLSearchParams(location.hash.slice(1));
+      let precisaCriarSenha = ['invite', 'recovery'].includes(dadosLink.get('type') ?? '');
+      const erroLink = dadosLink.get('error_description');
+
+      const sb = criarCliente({ navegador: true });
+      const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const telas = ['carregando', 'tela-login', 'tela-senha', 'tela-negado', 'tela-painel'];
+      const mostrar = (id: string) => telas.forEach((t) => ($(t).hidden = t !== id));
+      let alterado = false;
+      window.addEventListener('beforeunload', (e) => { if (alterado) e.preventDefault(); });
+
+      function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...filhos: (Node | string)[]) {
+        const n = Object.assign(document.createElement(tag), props);
+        filhos.forEach((f) => n.append(f));
+        return n;
+      }
+      const status = (alvo: HTMLElement, msg: string, erro = false) => { alvo.textContent = msg; alvo.classList.toggle('erro', erro); };
+
+      // ---------- Entrada ----------
+      async function iniciar() {
+        const { data } = await sb.auth.getSession();
+        if (!data.session) {
+          mostrar('tela-login');
+          if (erroLink) status($('status-login'), `O link não funcionou (${erroLink}). Peça um novo em "Esqueci a senha".`, true);
+          return;
+        }
+        $('topo-acoes').hidden = false;
+        if (precisaCriarSenha) return mostrar('tela-senha');
+        const { data: adm } = await sb.from('admins').select('user_id').maybeSingle();
+        if (!adm) return mostrar('tela-negado');
+        mostrar('tela-painel');
+        montarAbas();
+      }
+
+      $('tela-login').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const s = $('status-login');
+        status(s, 'Entrando…');
+        const { error } = await sb.auth.signInWithPassword({ email: $<HTMLInputElement>('email').value.trim(), password: $<HTMLInputElement>('senha').value });
+        if (error) return status(s, 'E-mail ou senha incorretos.', true);
+        status(s, '');
+        iniciar();
+      });
+
+      $('esqueci').addEventListener('click', async () => {
+        const s = $('status-login');
+        const email = $<HTMLInputElement>('email').value.trim();
+        if (!email) return status(s, 'Escreva seu e-mail acima e clique de novo em "Esqueci a senha".', true);
+        await sb.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/admin` });
+        status(s, 'Se este e-mail tiver acesso, chega uma mensagem com o link para criar nova senha.');
+      });
+
+      $('tela-senha').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const s = $('status-senha');
+        const a = $<HTMLInputElement>('nova-senha').value, b = $<HTMLInputElement>('nova-senha-2').value;
+        if (a.length < 8) return status(s, 'A senha precisa ter pelo menos 8 caracteres.', true);
+        if (a !== b) return status(s, 'As duas senhas estão diferentes.', true);
+        const { error } = await sb.auth.updateUser({ password: a });
+        if (error) return status(s, `Não deu para salvar a senha: ${error.message}`, true);
+        precisaCriarSenha = false;
+        history.replaceState(null, '', '/admin');
+        iniciar();
+      });
+
+      $('sair').addEventListener('click', async () => {
+        if (alterado && !confirm('Há mudanças não salvas. Sair mesmo assim?')) return;
+        alterado = false;
+        await sb.auth.signOut();
+        location.href = '/admin';
+      });
+
+      // ---------- Abas ----------
+      function montarAbas() {
+        const abas = $('abas');
+        abas.replaceChildren();
+        const itens = [...paginasEditaveis.map((pg) => ({ id: pg.pagina, rotulo: pg.rotulo })), { id: '_escritos', rotulo: 'Escritos (textos do blog)' }];
+        itens.forEach((it, i) => {
+          const b = el('button', { type: 'button', textContent: it.rotulo });
+          b.setAttribute('aria-pressed', String(i === 0));
+          b.addEventListener('click', () => {
+            if (alterado && !confirm('Há mudanças não salvas nesta aba. Trocar mesmo assim?')) return;
+            alterado = false;
+            abas.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            it.id === '_escritos' ? abrirEscritos() : abrirPagina(it.id);
+          });
+          abas.append(b);
+        });
+        abrirPagina(itens[0].id);
+      }
+
+      // ---------- Edição de página ----------
+      async function abrirPagina(pagina: string) {
+        const def = paginasEditaveis.find((p) => p.pagina === pagina)!;
+        const editor = $('editor');
+        editor.replaceChildren(el('p', { textContent: 'Carregando…' }));
+        const { data } = await sb.from('conteudo').select('dados').eq('pagina', pagina).maybeSingle();
+        const valores: Record<string, unknown> = { ...Object.fromEntries(def.campos.map((c) => [c.chave, c.padrao])), ...((data?.dados as object) ?? {}) };
+
+        const form = el('form');
+        const leitores: Record<string, () => unknown> = {};
+        form.append(el('h2', { textContent: def.rotulo }), el('p', {}, el('a', { href: def.endereco, target: '_blank', rel: 'noopener', textContent: 'Ver esta página no site' })));
+        def.campos.forEach((c) => { leitores[c.chave] = campo(form, c, valores[c.chave], pagina); });
+        form.addEventListener('input', () => { alterado = true; });
+
+        const st = el('span', { className: 'status' });
+        st.setAttribute('role', 'status');
+        const salvar = el('button', { type: 'submit', className: 'principal', textContent: 'Salvar' });
+        form.append(el('div', { className: 'linha-acoes' }, salvar, st));
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          salvar.disabled = true;
+          status(st, 'Salvando…');
+          const dados = Object.fromEntries(Object.entries(leitores).map(([k, ler]) => [k, ler()]));
+          const { error } = await sb.from('conteudo').upsert({ pagina, dados, atualizado_em: new Date().toISOString() });
+          salvar.disabled = false;
+          if (error) return status(st, `Não salvou: ${error.message}`, true);
+          alterado = false;
+          const pendentes = JSON.stringify(dados).split('[CONFIRMAR').length - 1;
+          status(st, `Salvo. Aparece no site em até 1 minuto.${pendentes ? ` Ainda há ${pendentes} trecho(s) com [CONFIRMAR].` : ''}`);
+        });
+        editor.replaceChildren(form);
+      }
+
+      function campo(form: HTMLElement, c: Campo, valor: unknown, pagina: string): () => unknown {
+        const id = `c-${c.chave}`;
+        form.append(el('label', { htmlFor: id, textContent: c.rotulo }));
+        if (c.ajuda) form.append(el('p', { className: 'ajuda', textContent: c.ajuda }));
+
+        if (c.tipo === 'linha') {
+          const i = el('input', { id, type: 'text', value: String(valor ?? '') });
+          form.append(i);
+          return () => i.value.trim();
+        }
+        if (c.tipo === 'texto') {
+          const t = el('textarea', { id, value: String(valor ?? '') });
+          t.rows = Math.min(14, Math.max(3, Math.ceil(String(valor ?? '').length / 70) + 1));
+          form.append(t);
+          return () => t.value.trim();
+        }
+        if (c.tipo === 'imagem') {
+          let url = String(valor ?? '');
+          const previa = el('img', { className: 'previa', alt: 'Foto atual' });
+          const vazio = el('p', { className: 'ajuda', textContent: 'Nenhuma foto enviada.' });
+          const atualizar = () => { previa.hidden = !url; previa.src = url; vazio.hidden = !!url; };
+          const arquivo = el('input', { id, type: 'file', accept: 'image/jpeg,image/png,image/webp' });
+          const st = el('p', { className: 'status' });
+          const remover = el('button', { type: 'button', textContent: 'Tirar a foto' });
+          remover.addEventListener('click', () => { url = ''; alterado = true; atualizar(); });
+          arquivo.addEventListener('change', async () => {
+            const f = arquivo.files?.[0];
+            if (!f) return;
+            if (f.size > 5 * 1024 * 1024) return status(st, 'A foto passa de 5 MB. Reduza o tamanho e tente de novo.', true);
+            status(st, 'Enviando a foto…');
+            const ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
+            const caminho = `${pagina}/${c.chave}-${Date.now()}.${ext}`;
+            const { error } = await sb.storage.from('fotos').upload(caminho, f, { contentType: f.type, cacheControl: '31536000' });
+            if (error) return status(st, `Não enviou: ${error.message}`, true);
+            url = sb.storage.from('fotos').getPublicUrl(caminho).data.publicUrl;
+            alterado = true;
+            atualizar();
+            status(st, 'Foto enviada. Clique em "Salvar" para ela entrar no site.');
+          });
+          form.append(previa, vazio, arquivo, remover, st);
+          atualizar();
+          return () => url;
+        }
+        // perguntas
+        const lista = el('div');
+        const adicionar = (q: Pergunta = { pergunta: '', resposta: '' }) => {
+          const caixa = el('div', { className: 'pergunta' });
+          const pi = el('input', { type: 'text', value: q.pergunta, placeholder: 'Pergunta' });
+          const ri = el('textarea', { value: q.resposta, placeholder: 'Resposta' });
+          ri.rows = 4;
+          const tirar = el('button', { type: 'button', className: 'perigo', textContent: 'Tirar esta pergunta' });
+          tirar.addEventListener('click', () => { caixa.remove(); alterado = true; });
+          caixa.append(el('label', { textContent: 'Pergunta' }), pi, el('label', { textContent: 'Resposta' }), ri, el('p', {}, tirar));
+          lista.append(caixa);
+        };
+        (Array.isArray(valor) ? (valor as Pergunta[]) : []).forEach((q) => adicionar(q));
+        const mais = el('button', { type: 'button', textContent: '+ Adicionar pergunta' });
+        mais.addEventListener('click', () => { adicionar(); alterado = true; });
+        form.append(lista, mais);
+        return () => [...lista.querySelectorAll('.pergunta')].map((cx) => ({
+          pergunta: (cx.querySelector('input') as HTMLInputElement).value.trim(),
+          resposta: (cx.querySelector('textarea') as HTMLTextAreaElement).value.trim(),
+        })).filter((q) => q.pergunta);
+      }
+
+      // ---------- Escritos ----------
+      type Escrito = { id?: string; slug: string; titulo: string; tipo: string; data: string; resumo: string; corpo: string; publicado: boolean };
+      const paraSlug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+
+      async function abrirEscritos() {
+        const editor = $('editor');
+        editor.replaceChildren(el('p', { textContent: 'Carregando…' }));
+        const { data, error } = await sb.from('escritos').select('*').order('data', { ascending: false });
+        if (error) return editor.replaceChildren(el('p', { className: 'status erro', textContent: error.message }));
+        const novo = el('button', { type: 'button', className: 'principal', textContent: '+ Novo escrito' });
+        novo.addEventListener('click', () => editarEscrito());
+        const ul = el('ul', { className: 'lista-adm' });
+        (data as Escrito[]).forEach((e) => {
+          const abrir = el('button', { type: 'button', textContent: 'Editar' });
+          abrir.addEventListener('click', () => editarEscrito(e));
+          ul.append(el('li', {}, el('span', {}, el('strong', { textContent: e.titulo }), ` · ${e.data.split('-').reverse().join('/')} `,
+            el('span', { className: 'etiqueta', textContent: e.publicado ? 'Publicado' : 'Rascunho' })), abrir));
+        });
+        editor.replaceChildren(el('h2', { textContent: 'Escritos e reflexões' }), novo,
+          data!.length ? ul : el('p', { className: 'ajuda', textContent: 'Nenhum escrito ainda.' }));
+      }
+
+      function editarEscrito(e?: Escrito) {
+        const atual: Escrito = e ?? { slug: '', titulo: '', tipo: 'Escrito', data: new Date().toISOString().slice(0, 10), resumo: '', corpo: '', publicado: false };
+        const editor = $('editor');
+        const form = el('form');
+        const titulo = el('input', { id: 'e-titulo', type: 'text', value: atual.titulo, required: true });
+        const slug = el('input', { id: 'e-slug', type: 'text', value: atual.slug, required: true });
+        let slugManual = !!e;
+        slug.addEventListener('input', () => { slugManual = true; });
+        titulo.addEventListener('input', () => { if (!slugManual) slug.value = paraSlug(titulo.value); });
+        const tipo = el('select', { id: 'e-tipo' }, el('option', { textContent: 'Escrito' }), el('option', { textContent: 'Reflexão' }));
+        tipo.value = atual.tipo;
+        const data = el('input', { id: 'e-data', type: 'date', value: atual.data, required: true });
+        const resumo = el('textarea', { id: 'e-resumo', value: atual.resumo });
+        resumo.rows = 2;
+        const corpo = el('textarea', { id: 'e-corpo', value: atual.corpo });
+        corpo.rows = 16;
+        const publicado = el('input', { id: 'e-pub', type: 'checkbox', checked: atual.publicado });
+        const voltar = el('button', { type: 'button', textContent: '← Voltar para a lista' });
+        voltar.addEventListener('click', () => { if (!alterado || confirm('Descartar as mudanças?')) { alterado = false; abrirEscritos(); } });
+
+        form.append(voltar, el('h2', { textContent: e ? 'Editar escrito' : 'Novo escrito' }),
+          el('label', { htmlFor: 'e-titulo', textContent: 'Título' }), titulo,
+          el('label', { htmlFor: 'e-slug', textContent: 'Endereço da página' }), el('p', { className: 'ajuda', textContent: 'Só letras minúsculas, números e hífens. Ex.: terapia-na-adolescencia' }), slug,
+          el('label', { htmlFor: 'e-tipo', textContent: 'Tipo' }), tipo,
+          el('label', { htmlFor: 'e-data', textContent: 'Data' }), data,
+          el('label', { htmlFor: 'e-resumo', textContent: 'Resumo' }), el('p', { className: 'ajuda', textContent: 'Uma ou duas frases. Aparece na lista e no Google.' }), resumo,
+          el('label', { htmlFor: 'e-corpo', textContent: 'Texto' }), el('p', { className: 'ajuda', textContent: 'Separe os parágrafos com uma linha em branco. Para um subtítulo, comece a linha com "## ".' }), corpo,
+          el('label', {}, publicado, ' Publicado (desmarcado = rascunho, não aparece no site)'));
+        form.addEventListener('input', () => { alterado = true; });
+
+        const st = el('span', { className: 'status' });
+        st.setAttribute('role', 'status');
+        const salvar = el('button', { type: 'submit', className: 'principal', textContent: 'Salvar' });
+        const acoes = el('div', { className: 'linha-acoes' }, salvar);
+        if (e?.id) {
+          const apagar = el('button', { type: 'button', className: 'perigo', textContent: 'Apagar' });
+          apagar.addEventListener('click', async () => {
+            if (!confirm(`Apagar "${e.titulo}" para sempre? Não dá para desfazer.`)) return;
+            const { error } = await sb.from('escritos').delete().eq('id', e.id!);
+            if (error) return status(st, `Não apagou: ${error.message}`, true);
+            alterado = false;
+            abrirEscritos();
+          });
+          acoes.append(apagar);
+        }
+        acoes.append(st);
+        form.append(acoes);
+
+        form.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const s = paraSlug(slug.value);
+          slug.value = s;
+          if (!titulo.value.trim() || !s) return status(st, 'Preencha título e endereço.', true);
+          salvar.disabled = true;
+          status(st, 'Salvando…');
+          const registro = { slug: s, titulo: titulo.value.trim(), tipo: tipo.value, data: data.value, resumo: resumo.value.trim(), corpo: corpo.value.trim(), publicado: publicado.checked, atualizado_em: new Date().toISOString() };
+          const r = atual.id
+            ? await sb.from('escritos').update(registro).eq('id', atual.id).select().single()
+            : await sb.from('escritos').insert(registro).select().single();
+          salvar.disabled = false;
+          if (r.error) return status(st, r.error.code === '23505' ? 'Já existe um escrito com esse endereço. Mude o endereço.' : `Não salvou: ${r.error.message}`, true);
+          Object.assign(atual, r.data);
+          alterado = false;
+          status(st, registro.publicado ? 'Salvo e publicado. Aparece no site em até 1 minuto.' : 'Salvo como rascunho.');
+        });
+        editor.replaceChildren(form);
+      }
+
+      iniciar();
+    </script>
+  </body>
+</html>

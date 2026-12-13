@@ -1,35 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+import Paragrafos from '../components/Paragrafos.astro';
+import { carregarPagina } from '../data/textos';
 import { profissional as p, linkWhatsApp } from '../data/profissional';
 import { schemaFaq } from '../data/schema';
-const faq = [
-  { pergunta: 'Quanto tempo dura cada sessão?', resposta: '[CONFIRMAR: por exemplo, 50 minutos]' },
-  { pergunta: 'Com que frequência são as sessões?', resposta: 'Em geral, uma vez por semana, em dia e horário fixos combinados entre nós. [CONFIRMAR]' },
-  { pergunta: 'A terapia online funciona do mesmo jeito que a presencial?', resposta: 'Segue os mesmos princípios, com a mesma duração e o mesmo sigilo. O atendimento online é reconhecido pelo Conselho Federal de Psicologia. Basta um lugar reservado e uma conexão estável.' },
-  { pergunta: 'Qual o valor da sessão?', resposta: 'O valor é informado no primeiro contato, pelo WhatsApp.' },
-  { pergunta: 'Atende por convênio?', resposta: '[CONFIRMAR: atende por convênio? Emite recibo para reembolso?]' },
-];
+const t = await carregarPagina('como-funciona');
+const faq = t.perguntas('perguntas');
 ---
 <Base titulo="Como funciona" descricao={`Como funciona a psicoterapia com ${p.nome}, psicóloga (CRP ${p.crp}): primeiro contato, sessões presenciais no Gonzaga, em Santos, e online.`} schema={schemaFaq(faq)}>
   <header class="cabeca-pagina">
     <p class="chapeu">Como funciona</p>
     <h1>Como funciona a terapia</h1>
-    <p class="lead">A terapia acontece em sessões individuais, presenciais no Gonzaga, em Santos, ou online, por videochamada.</p>
+    <Paragrafos texto={t.texto('abertura')} classe="lead" />
   </header>
 
   <ol class="passos">
-    <li><strong>Primeiro contato</strong>Pelo WhatsApp ou por e-mail. Respondo para entender o que você procura e combinar um horário.</li>
-    <li><strong>Primeira conversa</strong>Conversamos sobre o que trouxe você até aqui e como a terapia pode funcionar no seu caso.</li>
-    <li><strong>Sessões</strong>Individuais, em horário combinado entre nós. A continuidade é conversada ao longo do processo.</li>
+    <li><strong>Primeiro contato</strong>{t.texto('passo1')}</li>
+    <li><strong>Primeira conversa</strong>{t.texto('passo2')}</li>
+    <li><strong>Sessões</strong>{t.texto('passo3')}</li>
   </ol>
 
   <h2>Presencial ou online</h2>
-  <p>Atendo presencialmente no {p.endereco.local}, no Gonzaga, em Santos, e online. As sessões online acontecem por videochamada, com a mesma duração e o mesmo sigilo das presenciais.</p>
+  <Paragrafos texto={t.texto('modalidades')} />
 
   <h2>Perguntas frequentes</h2>
   <div class="faq">
     {faq.map((i) => (
-      <details><summary>{i.pergunta}</summary><p>{i.resposta}</p></details>
+      <details><summary>{i.pergunta}</summary><Paragrafos texto={i.resposta} /></details>
     ))}
   </div>
 

@@ -1,31 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
+import { buscarEscrito, dataBR } from '../../data/textos';
+import { paragrafos } from '../../data/campos';
 import { profissional as p } from '../../data/profissional';
 
-export async function getStaticPaths() {
-  const textos = await getCollection('conteudos', (t) => !t.data.rascunho);
-  return textos.map((t) => ({ params: { slug: t.id }, props: { t } }));
-}
-const { t } = Astro.props;
-const { Content } = await render(t);
+const e = await buscarEscrito(Astro.params.slug ?? '');
+if (!e) return new Response(null, { status: 404 });
+
+// Corpo: parágrafos separados por linha em branco; linha começando com "## " vira subtítulo.
+const blocos = paragrafos(e.corpo).map((b) => (b.startsWith('## ') ? { sub: b.slice(3) } : { p: b }));
 const site = Astro.site!.href.replace(/\/$/, '');
 const artigo = {
   '@type': 'Article',
-  headline: t.data.titulo,
-  description: t.data.resumo || undefined,
-  datePublished: t.data.data.toISOString().slice(0, 10),
+  headline: e.titulo,
+  description: e.resumo || undefined,
+  datePublished: e.data,
   inLanguage: 'pt-BR',
   author: { '@id': `${site}/#aline` },
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
 };
 ---
-<Base titulo={t.data.titulo} descricao={t.data.resumo || t.data.titulo} tipo="article" schema={[artigo]}>
+<Base titulo={e.titulo} descricao={e.resumo || e.titulo} tipo="article" schema={[artigo]}>
   <header class="cabeca-pagina">
-    <p class="chapeu">{t.data.tipo}</p>
-    <h1>{t.data.titulo}</h1>
-    <p class="meta">{t.data.data.toLocaleDateString('pt-BR')}</p>
+    <p class="chapeu">{e.tipo}</p>
+    <h1>{e.titulo}</h1>
+    <p class="meta">{dataBR(e.data)}</p>
   </header>
-  <article><Content /></article>
+  <article>
+    {blocos.map((b) => ('sub' in b ? <h2>{b.sub}</h2> : <p>{b.p}</p>))}
+  </article>
   <p class="autor">Texto de {p.nome}, psicóloga, CRP {p.crp}.</p>
 </Base>

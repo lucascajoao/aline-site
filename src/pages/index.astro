@@ -1,24 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-import { profissional as p, linkWhatsApp, linkInstagram, linkMapa, fraseEntidade, enderecoCompleto } from '../data/profissional';
+import Paragrafos from '../components/Paragrafos.astro';
+import { carregarPagina, listarEscritos, dataBR } from '../data/textos';
+import { profissional as p, linkWhatsApp, linkInstagram, linkMapa, enderecoCompleto } from '../data/profissional';
 
-const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
-  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
-  .slice(0, 3);
+const t = await carregarPagina('inicio');
+const textos = await listarEscritos(3);
+const foto = t.texto('foto');
 ---
 <Base largo>
   <section class="container-largo hero">
     <div>
       <p class="chapeu">Psicóloga · abordagem junguiana · Santos/SP e online</p>
-      <h1>Psicoterapia junguiana em Santos e online</h1>
-      <p class="lead">{fraseEntidade}</p>
+      <h1>{t.texto('titulo')}</h1>
+      <Paragrafos texto={t.texto('apresentacao')} classe="lead" />
       <div class="acoes">
         <a class="botao" href={linkWhatsApp}>Conversar pelo WhatsApp</a>
         <a class="botao-linha" href="/como-funciona">Como funciona</a>
       </div>
     </div>
-    <div class="foto-pendente" role="img" aria-label="Espaço para a foto da Aline">[FOTO PENDENTE]<br />retrato da Aline, luz natural</div>
+    {foto
+      ? <img class="foto" src={foto} alt={`Retrato de ${p.nome}`} width="440" height="550" fetchpriority="high" />
+      : <div class="foto-pendente" role="img" aria-label="Espaço para a foto da Aline">[FOTO PENDENTE]<br />retrato da Aline, luz natural</div>}
   </section>
 
   <section class="secao secao-areia">
@@ -28,17 +31,17 @@ const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
       <div class="grade">
         <article class="cartao cartao-destaque">
           <h3>Adolescentes</h3>
-          <p>A adolescência traz mudanças no corpo, nas amizades, na família e no jeito de se ver. A terapia é um espaço próprio para falar disso, com sigilo.</p>
+          <Paragrafos texto={t.texto('adolescentes')} />
           <a href="/terapia-para-adolescentes-e-jovens">Terapia na adolescência</a>
         </article>
         <article class="cartao cartao-destaque">
           <h3>Jovens adultos</h3>
-          <p>Escolhas de estudo, trabalho, relações, sair de casa. Um lugar para pensar o que é seu nessas decisões.</p>
+          <Paragrafos texto={t.texto('jovens')} />
           <a href="/terapia-para-adolescentes-e-jovens#jovens-adultos">Terapia para jovens adultos</a>
         </article>
         <article class="cartao">
           <h3>Adultos e idosos</h3>
-          <p>Para quem quer compreender momentos de mudança, perdas ou situações que se repetem ao longo da vida.</p>
+          <Paragrafos texto={t.texto('adultos')} />
           <a href="/como-funciona">Como funciona</a>
         </article>
       </div>
@@ -53,8 +56,7 @@ const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
         <h2>O que é a psicoterapia junguiana</h2>
       </div>
       <div>
-        <p>A psicoterapia junguiana vem da psicologia analítica, criada pelo psiquiatra suíço Carl Gustav Jung. Ela entende que cada pessoa tem um caminho próprio de desenvolvimento.</p>
-        <p>Além da conversa sobre a vida e as relações, olha também para sonhos, imagens e símbolos que aparecem em cada fase. Tudo no seu ritmo.</p>
+        <Paragrafos texto={t.texto('abordagem')} />
         <a class="botao-linha" href="/psicoterapia-junguiana">Entender a abordagem</a>
       </div>
     </div>
@@ -65,9 +67,9 @@ const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
       <p class="chapeu">Como funciona</p>
       <h2>Do primeiro contato às sessões</h2>
       <ol class="passos">
-        <li><strong>Primeiro contato</strong>Você me chama pelo WhatsApp ou por e-mail. Respondo para entender o que você procura e combinar um horário.</li>
-        <li><strong>Primeira conversa</strong>Conversamos sobre o que trouxe você até aqui e como a terapia pode funcionar no seu caso.</li>
-        <li><strong>Sessões</strong>Presenciais no Gonzaga, em Santos, ou online, em horário combinado entre nós.</li>
+        <li><strong>Primeiro contato</strong>{t.texto('passo1')}</li>
+        <li><strong>Primeira conversa</strong>{t.texto('passo2')}</li>
+        <li><strong>Sessões</strong>{t.texto('passo3')}</li>
       </ol>
     </div>
   </section>
@@ -78,10 +80,10 @@ const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
       <h2>Para ler com calma</h2>
       {textos.length > 0 ? (
         <ul class="lista-textos">
-          {textos.map((t) => (
+          {textos.map((e) => (
             <li>
-              <a href={`/conteudos/${t.id}`}>{t.data.titulo}</a>
-              <p class="meta">{t.data.tipo} · {t.data.data.toLocaleDateString('pt-BR')}</p>
+              <a href={`/conteudos/${e.slug}`}>{e.titulo}</a>
+              <p class="meta">{e.tipo} · {dataBR(e.data)}</p>
             </li>
           ))}
         </ul>
@@ -104,7 +106,7 @@ const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
       <div>
         <p class="chapeu">Instagram</p>
         <h2>{p.instagram}</h2>
-        <p>Reflexões curtas sobre psicologia analítica, adolescência e vida adulta.</p>
+        <Paragrafos texto={t.texto('instagram')} />
         <a class="botao-linha" href={linkInstagram}>Abrir o Instagram</a>
       </div>
     </div>

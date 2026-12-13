@@ -1,5 +1,7 @@
 # Handoff para o Claude Code
 
+> **Atualização 13/12/2026:** a stack mudou para Astro + Vercel + Supabase, com painel `/admin` próprio (login por convite). Ver CLAUDE.md. O texto abaixo é o plano original.
+
 ## Stack (mesma lógica do lucasjoao.com.br — reaproveitar aprendizado)
 - **Astro** (site estático) + Content Collections em Markdown para `/conteudos`
 - Hospedagem **GitHub Pages** (grátis) + domínio do Registro.br

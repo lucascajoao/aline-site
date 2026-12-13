@@ -1,0 +1,6 @@
+---
+import { paragrafos } from '../data/campos';
+interface Props { texto: string; classe?: string }
+const { texto, classe } = Astro.props;
+---
+{paragrafos(texto).map((p) => <p class={classe}>{p}</p>)}

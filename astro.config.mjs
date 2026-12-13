@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
+import vercel from '@astrojs/vercel';
 
-// O domínio definitivo entra na Fase 4 (deploy).
-// Endereço do site. Domínio escolhido (docs/02); registrar no Registro.br antes da Fase 4.
-// Na Fase 4 (deploy), trocar aqui pelo domínio definitivo; canonical, sitemap e schema se ajustam sozinhos.
+// Hospedagem na Vercel: as páginas leem os textos do Supabase a cada visita (com cache de 1 minuto).
+// Endereço do site: domínio escolhido (docs/02). Registrar no Registro.br e ligar na Vercel no lançamento.
 export default defineConfig({
   site: 'https://alinecamposribeiro.com.br',
+  output: 'server',
+  adapter: vercel(),
 });
