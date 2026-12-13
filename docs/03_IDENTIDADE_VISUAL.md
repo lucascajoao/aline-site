@@ -9,25 +9,27 @@ Evitar clichês: mandala literal, cérebro, quebra-cabeça, mão segurando plant
 - 1ª pessoa ("Atendo adultos…"), sem "Dra." (psicóloga não é doutora, salvo doutorado).
 - Explica, não convence. Nada de exclamação.
 
-## Paleta (proposta — validar com a Aline)
-| Papel | Cor | Hex |
-|---|---|---|
-| Fundo | papel quente | `#F6F2EA` |
-| Texto | azul-noite | `#1F2A36` |
-| Primária | verde-musgo profundo | `#3E5146` |
-| Acento | ocre/terracota (alquimia, terra) | `#B5703F` |
-| Neutro | areia | `#E3DACB` |
-Contraste texto/fundo ≥ 7:1. Acento só em detalhe e CTA.
+## Paleta — APROVADA (eucalipto, 13/12/2026)
+| Papel | Cor | Hex | Uso |
+|---|---|---|---|
+| Fundo | névoa clara | `#F1F4F3` | fundo do site |
+| Texto | ardósia esverdeada | `#22302E` | texto, títulos, rodapé escuro |
+| Primária (marca) | eucalipto | `#6E8C87` | borboleta, detalhes, ícones, bordas |
+| Primária (texto) | eucalipto escuro | `#46625D` | links, botões, texto colorido (contraste 6:1) |
+| Acento | lavanda | `#B7AFC8` | círculo do símbolo, detalhes finos; **nunca em texto** |
+| Neutro | linha | `#DDE3E1` | divisórias, bordas |
+Contraste: texto/fundo 12,4:1. `#6E8C87` sobre o fundo é 3,3:1 → só decoração ou texto ≥ 24px; para links use `#46625D`.
 
 ## Tipografia (Google Fonts, gratuitas)
 - Títulos: **Fraunces** (serifa com personalidade, peso 400–500)
 - Texto: **Source Sans 3** ou **Inter** (16–18px, altura de linha 1,6)
 - Alternativa mais clássica para títulos: Newsreader
 
-## Símbolo / marca
-- Monograma "AR" em serifa **ou** um **círculo aberto** (traço orgânico, não fechado) — alude a processo/individuação sem virar mandala.
-- Versões: horizontal (símbolo + nome + "Psicóloga · CRP 06/xxxxx") e só símbolo (favicon, avatar).
-- Fazer no Canva **manualmente** (sem geração por IA), exportar SVG + PNG.
+## Símbolo / marca — APROVADO (opção B)
+- **Borboleta em traço fino (psyché = alma) dentro de um círculo aberto** (processo, individuação). Círculo em lavanda, borboleta em eucalipto.
+- Nome da marca: **Aline Campos Ribeiro** · "Psicóloga junguiana · CRP 06/151486".
+- Arquivos prontos em `brand/` (ver `brand/README.md`). Favicon usa só a borboleta (o círculo some em 32px).
+- Original editável no Canva: pasta "Site Aline — Marca", design "Aline — Opções de marca", página da opção B.
 
 ## Fotografia
 - Foto real da Aline, luz natural, fundo neutro, enquadramento meio-corpo. 1 retrato + 2–3 do ambiente (sem pacientes).
