@@ -11,6 +11,6 @@
 
   --tamanho-texto: 1.125rem; /* 18px */
   --altura-linha: 1.6;
-  --largura-texto: 65ch;
+  --largura-texto: 38rem; /* ~65 caracteres; em rem para alinhar cabeçalho e rodapé */
   --espaco: 1.5rem;
 }
