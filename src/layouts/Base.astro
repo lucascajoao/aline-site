@@ -1,0 +1,33 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Rodape from '../components/Rodape.astro';
+import { profissional as p } from '../data/profissional';
+
+interface Props { titulo?: string; descricao?: string }
+const { titulo, descricao = '[TEXTO PENDENTE]' } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${p.nome}` : `${p.nome} · ${p.profissao} · CRP ${p.crp}`;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="container">
+        <a class="marca" href="/">{p.nome}</a>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <Rodape />
+  </body>
+</html>

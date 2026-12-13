@@ -1,0 +1,16 @@
+/* Tokens do docs/03_IDENTIDADE_VISUAL.md (paleta proposta, validar com a Aline) */
+:root {
+  --cor-fundo: #F6F2EA;    /* papel quente */
+  --cor-texto: #1F2A36;    /* azul-noite */
+  --cor-primaria: #3E5146; /* verde-musgo profundo */
+  --cor-acento: #B5703F;   /* ocre/terracota: só detalhe e CTA */
+  --cor-neutra: #E3DACB;   /* areia */
+
+  --fonte-titulo: 'Fraunces', Georgia, serif;
+  --fonte-texto: 'Source Sans 3', system-ui, sans-serif;
+
+  --tamanho-texto: 1.125rem; /* 18px */
+  --altura-linha: 1.6;
+  --largura-texto: 65ch;
+  --espaco: 1.5rem;
+}

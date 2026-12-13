@@ -1,0 +1,15 @@
+---
+import { profissional as p, linkWhatsApp } from '../data/profissional';
+const e = p.endereco;
+---
+<footer class="rodape">
+  <div class="container">
+    <p><strong>{p.nome}</strong> · {p.profissao} · CRP {p.crp}</p>
+    <p>{e.local} — {e.rua}, {e.bairro}, {e.cidade}/{e.uf}, {e.cep}</p>
+    <p>Atendimento {p.atendimento.join(' e ').toLowerCase()}</p>
+    <p>
+      <a href={linkWhatsApp}>WhatsApp {p.contato.whatsappExibicao}</a> ·
+      <a href={`mailto:${p.contato.email}`}>{p.contato.email}</a>
+    </p>
+  </div>
+</footer>
