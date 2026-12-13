@@ -32,10 +32,12 @@ export const profissional = {
   ],
   instagram: '@alineribeiro.psi',
   sameAs: ['https://www.instagram.com/alineribeiro.psi/'],
-  dominio: '', // [TEXTO PENDENTE] definido na Fase 4
 } as const;
 
 export const linkWhatsApp = `https://wa.me/${profissional.contato.whatsapp}`;
+
+export const descricaoPadrao =
+  `Psicoterapia junguiana com ${profissional.nome}, psicóloga (CRP ${profissional.crp}), no Gonzaga, em Santos/SP, e online. Adolescentes, jovens adultos, adultos e idosos.`;
 
 export const linkInstagram = profissional.sameAs[0];
 

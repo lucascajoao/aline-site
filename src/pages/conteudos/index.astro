@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { profissional as p } from '../../data/profissional';
 const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
   .sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
 ---
-<Base titulo="Escritos e reflexões" descricao="[TEXTO PENDENTE]">
+<Base titulo="Escritos e reflexões" descricao={`Escritos e reflexões de ${p.nome}, psicóloga junguiana (CRP ${p.crp}) em Santos/SP.`}>
   <header class="cabeca-pagina">
     <p class="chapeu">Escritos</p>
     <h1>Escritos e reflexões</h1>

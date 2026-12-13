@@ -7,7 +7,7 @@ const textos = (await getCollection('conteudos', (t) => !t.data.rascunho))
   .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
   .slice(0, 3);
 ---
-<Base largo descricao={fraseEntidade}>
+<Base largo>
   <section class="container-largo hero">
     <div>
       <p class="chapeu">Psicóloga · abordagem junguiana · Santos/SP e online</p>

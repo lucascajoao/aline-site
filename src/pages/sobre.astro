@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { profissional as p, fraseEntidade, enderecoCompleto } from '../data/profissional';
 const formacao = p.formacao.filter((f) => f.exibir);
 ---
-<Base titulo="Sobre" descricao={fraseEntidade}>
+<Base titulo="Sobre: formação e trajetória" descricao={`Formação, CRP ${p.crp} e dados profissionais de ${p.nome}, psicóloga junguiana no Gonzaga, em Santos/SP, e online.`}>
   <header class="cabeca-pagina">
     <p class="chapeu">Sobre</p>
     <h1>{p.nome}</h1>

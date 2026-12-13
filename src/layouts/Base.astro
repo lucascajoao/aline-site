@@ -3,13 +3,18 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Rodape from '../components/Rodape.astro';
 import Marca from '../components/Marca.astro';
-import { profissional as p, menu, linkWhatsApp } from '../data/profissional';
+import { profissional as p, menu, linkWhatsApp, descricaoPadrao } from '../data/profissional';
+import { schemaPessoa, schemaConsultorio } from '../data/schema';
 
-interface Props { titulo?: string; descricao?: string; largo?: boolean }
-const { titulo, descricao = '[TEXTO PENDENTE]', largo = false } = Astro.props;
+interface Props { titulo?: string; descricao?: string; largo?: boolean; tipo?: 'website' | 'article'; schema?: object[] }
+const { titulo, descricao = descricaoPadrao, largo = false, tipo = 'website', schema = [] } = Astro.props;
+const site = Astro.site!.href.replace(/\/$/, '');
+const canonico = new URL(Astro.url.pathname, Astro.site).href;
+// Pessoa e consultório vão em todas as páginas: é o que liga o site à entidade no Google e nas IAs.
+const jsonld = { '@context': 'https://schema.org', '@graph': [schemaPessoa(site), schemaConsultorio(site), ...schema] };
 const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
 const ativo = (href: string) => (href === '/' ? atual === '/' : atual.startsWith(href));
-const tituloCompleto = titulo ? `${titulo} | ${p.nome}` : `${p.nome} · ${p.profissao} · CRP ${p.crp}`;
+const tituloCompleto = titulo ? `${titulo} | ${p.nome}` : `Psicóloga junguiana em Santos e online | ${p.nome} · CRP ${p.crp}`;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -18,6 +23,19 @@ const tituloCompleto = titulo ? `${titulo} | ${p.nome}` : `${p.nome} · ${p.prof
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#3E5146" />
+    <meta name="author" content={p.nome} />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={p.nome} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonico} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" />

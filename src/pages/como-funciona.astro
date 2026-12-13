@@ -1,15 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import { profissional as p, linkWhatsApp } from '../data/profissional';
+import { schemaFaq } from '../data/schema';
 const faq = [
-  'Quanto tempo dura cada sessão?',
-  'Com que frequência são as sessões?',
-  'A terapia online funciona do mesmo jeito que a presencial?',
-  'Qual o valor da sessão?',
-  'Atende por convênio?',
+  { pergunta: 'Quanto tempo dura cada sessão?', resposta: '[TEXTO PENDENTE]' },
+  { pergunta: 'Com que frequência são as sessões?', resposta: '[TEXTO PENDENTE]' },
+  { pergunta: 'A terapia online funciona do mesmo jeito que a presencial?', resposta: '[TEXTO PENDENTE]' },
+  { pergunta: 'Qual o valor da sessão?', resposta: 'O valor é informado no primeiro contato, pelo WhatsApp.' },
+  { pergunta: 'Atende por convênio?', resposta: '[TEXTO PENDENTE]' },
 ];
 ---
-<Base titulo="Como funciona" descricao="[TEXTO PENDENTE]">
+<Base titulo="Como funciona" descricao={`Como funciona a psicoterapia com ${p.nome}, psicóloga (CRP ${p.crp}): primeiro contato, sessões presenciais no Gonzaga, em Santos, e online.`} schema={schemaFaq(faq)}>
   <header class="cabeca-pagina">
     <p class="chapeu">Como funciona</p>
     <h1>Como funciona a terapia</h1>
@@ -27,11 +28,8 @@ const faq = [
 
   <h2>Perguntas frequentes</h2>
   <div class="faq">
-    {faq.map((q) => (
-      <details>
-        <summary>{q}</summary>
-        <p>{q.startsWith('Qual o valor') ? 'O valor é informado no primeiro contato, pelo WhatsApp.' : '[TEXTO PENDENTE]'}</p>
-      </details>
+    {faq.map((i) => (
+      <details><summary>{i.pergunta}</summary><p>{i.resposta}</p></details>
     ))}
   </div>
 

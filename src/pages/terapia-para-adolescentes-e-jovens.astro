@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import { profissional as p, linkWhatsApp } from '../data/profissional';
+import { schemaFaq } from '../data/schema';
 const faq = [
-  'Com que idade o adolescente pode começar terapia?',
-  'Os pais participam das sessões?',
-  'Como funciona o sigilo na terapia do adolescente?',
-  'E se o adolescente não quiser ir à terapia?',
+  { pergunta: 'Com que idade o adolescente pode começar terapia?', resposta: '[TEXTO PENDENTE]' },
+  { pergunta: 'Os pais participam das sessões?', resposta: '[TEXTO PENDENTE]' },
+  { pergunta: 'Como funciona o sigilo na terapia do adolescente?', resposta: '[TEXTO PENDENTE]' },
+  { pergunta: 'E se o adolescente não quiser ir à terapia?', resposta: '[TEXTO PENDENTE]' },
 ];
 ---
-<Base titulo="Terapia para adolescentes e jovens adultos em Santos" descricao="[TEXTO PENDENTE]">
+<Base titulo="Terapia para adolescentes e jovens adultos em Santos" descricao={`Psicoterapia junguiana para adolescentes e jovens adultos com ${p.nome}, psicóloga (CRP ${p.crp}), no Gonzaga, em Santos/SP, e online.`} schema={schemaFaq(faq)}>
   <header class="cabeca-pagina">
     <p class="chapeu">Adolescentes e jovens adultos</p>
     <h1>Terapia para adolescentes e jovens adultos em Santos e online</h1>
@@ -30,8 +31,8 @@ const faq = [
 
   <h2>Perguntas frequentes</h2>
   <div class="faq">
-    {faq.map((q) => (
-      <details><summary>{q}</summary><p>[TEXTO PENDENTE]</p></details>
+    {faq.map((i) => (
+      <details><summary>{i.pergunta}</summary><p>{i.resposta}</p></details>
     ))}
   </div>
 

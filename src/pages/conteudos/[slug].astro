@@ -9,8 +9,18 @@ export async function getStaticPaths() {
 }
 const { t } = Astro.props;
 const { Content } = await render(t);
+const site = Astro.site!.href.replace(/\/$/, '');
+const artigo = {
+  '@type': 'Article',
+  headline: t.data.titulo,
+  description: t.data.resumo || undefined,
+  datePublished: t.data.data.toISOString().slice(0, 10),
+  inLanguage: 'pt-BR',
+  author: { '@id': `${site}/#aline` },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
 ---
-<Base titulo={t.data.titulo} descricao={t.data.resumo || t.data.titulo}>
+<Base titulo={t.data.titulo} descricao={t.data.resumo || t.data.titulo} tipo="article" schema={[artigo]}>
   <header class="cabeca-pagina">
     <p class="chapeu">{t.data.tipo}</p>
     <h1>{t.data.titulo}</h1>
