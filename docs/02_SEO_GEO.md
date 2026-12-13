@@ -19,10 +19,10 @@ Ações:
 - [ ] Site: frase-entidade na home e no Sobre; `sameAs` ligando todos os perfis.
 - [ ] Mencionar "atendimento no Santo Yoga, Gonzaga" — endereço também desambigua.
 
-## Domínio (verificar disponibilidade no Registro.br, ~R$ 40/ano)
-- **`alineribeiro.psi.br`** — espelha o @alineribeiro.psi do Instagram; categoria própria de psicólogo (conferir requisitos no Registro.br). **Preferido.**
-- `alinecamposribeiro.com.br` — nome único, zero homônimas; bom como segundo domínio redirecionando.
-- Evitar hífen e termos genéricos.
+## Domínio (verificado no Registro.br em 13/12/2026)
+- **`alinecamposribeiro.com.br` — DISPONÍVEL (R$ 40/ano). Escolhido:** nome único, bate com "Aline Campos Ribeiro".
+- `alineribeiro.com.br` e `alineribeiropsi.com.br` — já registrados (conferir se o segundo não é da própria Aline).
+- `.psi.br` — **NÃO usar**: a categoria PSI.BR é para provedores de acesso à internet e exige documentação; não é para psicólogos.
 
 ## Palavras-chave (ajustar ao bairro e modalidade reais)
 - Principal: **psicóloga junguiana em Santos**
