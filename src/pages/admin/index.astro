@@ -6,6 +6,7 @@ export const prerender = true;
 import '../../styles/tokens.css';
 import '../../styles/base.css';
 import { profissional as p } from '../../data/profissional';
+import Marca from '../../components/Marca.astro';
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -20,12 +21,14 @@ import { profissional as p } from '../../data/profissional';
       .adm { max-width: 60rem; margin: 0 auto; padding: 1.5rem; width: 100%; }
       .adm-topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--cor-neutra); padding-bottom: 1rem; margin-bottom: 1.5rem; }
       .adm-topo h1 { font-size: 1.4rem; margin: 0; }
+      .adm-titulo { display: flex; align-items: center; gap: 0.6rem; }
+      .adm-titulo .marca-simbolo { width: 2.25rem; height: 2.25rem; }
       .caixa { background: #fff; border: 1px solid var(--cor-neutra); border-radius: 8px; padding: 1.5rem; max-width: 26rem; margin: 3rem auto; }
       .caixa h2 { margin-top: 0; font-size: 1.4rem; }
       label { display: block; font-weight: 600; margin: 1rem 0 0.35rem; }
       .ajuda { font-size: 0.85rem; opacity: 0.8; margin: 0.2rem 0 0.4rem; font-weight: 400; }
       input[type=text], input[type=email], input[type=password], input[type=date], textarea, select {
-        width: 100%; font: inherit; font-size: 1rem; padding: 0.6rem 0.7rem; border: 1px solid #c9bfae; border-radius: 6px; background: #fff; color: var(--cor-texto);
+        width: 100%; font: inherit; font-size: 1rem; padding: 0.6rem 0.7rem; border: 1px solid #C5D0CD; border-radius: 6px; background: #fff; color: var(--cor-texto);
       }
       textarea { min-height: 6rem; resize: vertical; line-height: 1.5; }
       button { font: inherit; cursor: pointer; border-radius: 6px; padding: 0.6rem 1.1rem; border: 1px solid var(--cor-primaria); background: #fff; color: var(--cor-primaria); }
@@ -49,7 +52,7 @@ import { profissional as p } from '../../data/profissional';
   <body>
     <div class="adm">
       <header class="adm-topo">
-        <h1>Painel do site · {p.nome}</h1>
+        <h1 class="adm-titulo"><Marca /> Painel do site · {p.nome}</h1>
         <div id="topo-acoes" hidden>
           <a href="/" target="_blank" rel="noopener">Ver o site</a> ·
           <button type="button" id="sair">Sair</button>
