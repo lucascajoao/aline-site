@@ -1,10 +1,12 @@
-/* Tokens do docs/03_IDENTIDADE_VISUAL.md (paleta proposta, validar com a Aline) */
+/* Tokens do docs/03_IDENTIDADE_VISUAL.md (paleta eucalipto, aprovada em 13/12/2026) */
 :root {
-  --cor-fundo: #F6F2EA;    /* papel quente */
-  --cor-texto: #1F2A36;    /* azul-noite */
-  --cor-primaria: #3E5146; /* verde-musgo profundo */
-  --cor-acento: #B5703F;   /* ocre/terracota: só detalhe e CTA */
-  --cor-neutra: #E3DACB;   /* areia */
+  --cor-fundo: #F1F4F3;    /* névoa clara */
+  --cor-texto: #22302E;    /* ardósia esverdeada */
+  --cor-primaria: #46625D; /* eucalipto escuro: links, botões, texto colorido (6:1) */
+  --cor-acento: #6E8C87;   /* eucalipto: só bordas e detalhes (3,3:1, não usar em texto pequeno) */
+  --cor-lavanda: #B7AFC8;  /* círculo do símbolo, detalhes finos; nunca em texto */
+  --cor-neutra: #DDE3E1;   /* linha: divisórias, bordas, faixas */
+  --cor-escura: #22302E;   /* fundo do rodapé */
 
   --fonte-titulo: 'Fraunces', Georgia, serif;
   --fonte-texto: 'Source Sans 3', system-ui, sans-serif;

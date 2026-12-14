@@ -36,14 +36,14 @@ a:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 2px; }
 
 .cabecalho { padding: calc(var(--espaco) * 1.25) 0; border-bottom: 1px solid var(--cor-neutra); }
 .marca { display: inline-block; text-decoration: none; line-height: 1.2; }
-.marca-nome { display: block; font-family: var(--fonte-titulo); font-size: 1.5rem; color: var(--cor-primaria); }
+.marca-nome { display: block; font-family: var(--fonte-titulo); font-size: 1.5rem; color: var(--cor-texto); }
 .marca-sub { display: block; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cor-texto); opacity: 0.75; }
 
 main.container { flex: 1; padding-top: calc(var(--espaco) * 4); padding-bottom: calc(var(--espaco) * 4); }
 main h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
 
 .rodape {
-  background: var(--cor-primaria);
+  background: var(--cor-escura);
   color: var(--cor-fundo);
   font-size: 0.95rem;
   padding: calc(var(--espaco) * 2) 0;
@@ -54,7 +54,7 @@ main h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
 .botao {
   display: inline-block;
   padding: 0.75rem 1.25rem;
-  background: var(--cor-acento);
+  background: var(--cor-primaria);
   color: #fff;
   border-radius: 4px;
   text-decoration: none;
@@ -65,7 +65,7 @@ main h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
 .cabecalho { position: sticky; top: 0; z-index: 10; background: var(--cor-fundo); }
 .cabecalho-linha { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .marca { display: flex; align-items: center; gap: 0.75rem; }
-.marca-simbolo { width: 2.5rem; height: 2.5rem; color: var(--cor-primaria); flex: none; }
+.marca-simbolo { width: 3rem; height: 3rem; flex: none; }
 
 .menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
 .menu a { text-decoration: none; font-size: 0.95rem; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
@@ -76,7 +76,7 @@ main h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
 .secao { padding: calc(var(--espaco) * 3.5) 0; }
 .secao-areia { background: var(--cor-neutra); }
 .secao h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-top: 0; }
-.chapeu { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-acento); margin: 0 0 0.75rem; font-weight: 600; }
+.chapeu { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-primaria); margin: 0 0 0.75rem; font-weight: 600; }
 .lead { font-size: 1.2rem; }
 
 .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; padding: calc(var(--espaco) * 3) var(--espaco); }
@@ -87,7 +87,7 @@ main h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
 
 .foto-pendente {
   aspect-ratio: 4 / 5; border-radius: 50% 50% 6px 6px / 40% 40% 6px 6px;
-  background: linear-gradient(160deg, var(--cor-neutra), #d6cbb7);
+  background: linear-gradient(160deg, var(--cor-neutra), #c9d3d0);
   display: grid; place-items: center; text-align: center; color: var(--cor-primaria); font-size: 0.9rem; padding: 2rem;
 }
 
@@ -100,7 +100,7 @@ main h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
 
 .passos { counter-reset: passo; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 2rem; }
 .passos li { counter-increment: passo; }
-.passos li::before { content: counter(passo); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--cor-acento); color: var(--cor-acento); font-family: var(--fonte-titulo); margin-bottom: 0.75rem; }
+.passos li::before { content: counter(passo); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--cor-acento); color: var(--cor-primaria); font-family: var(--fonte-titulo); margin-bottom: 0.75rem; }
 .passos strong { display: block; font-family: var(--fonte-titulo); font-weight: 500; font-size: 1.15rem; color: var(--cor-primaria); }
 
 .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
