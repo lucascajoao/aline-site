@@ -74,9 +74,10 @@ main h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
 
 .principal-largo { flex: 1; }
 .secao { padding: calc(var(--espaco) * 3.5) 0; }
-.secao-areia { background: var(--cor-neutra); }
+.secao-areia { background: var(--cor-lavanda-clara); }
 .secao h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin-top: 0; }
 .chapeu { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-primaria); margin: 0 0 0.75rem; font-weight: 600; }
+.chapeu::after { content: ''; display: block; width: 2.25rem; height: 3px; background: var(--cor-lavanda); margin-top: 0.5rem; }
 .lead { font-size: 1.2rem; }
 
 .hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; padding: calc(var(--espaco) * 3) var(--espaco); }
@@ -93,14 +94,14 @@ main h1 { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
 
 .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; margin-top: 2rem; }
 .cartao { background: var(--cor-fundo); border: 1px solid var(--cor-neutra); border-radius: 6px; padding: 1.5rem; }
-.secao-areia .cartao { border-color: transparent; }
+.secao-areia .cartao { border-color: transparent; background: var(--cor-cartao-lavanda); }
 .cartao h3 { margin: 0 0 0.5rem; font-size: 1.3rem; }
 .cartao p { margin: 0 0 1rem; }
-.cartao-destaque { border-top: 3px solid var(--cor-acento); }
+.cartao-destaque { border-top: 3px solid var(--cor-lavanda); }
 
 .passos { counter-reset: passo; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 2rem; }
 .passos li { counter-increment: passo; }
-.passos li::before { content: counter(passo); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--cor-acento); color: var(--cor-primaria); font-family: var(--fonte-titulo); margin-bottom: 0.75rem; }
+.passos li::before { content: counter(passo); display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--cor-lavanda-media); color: var(--cor-primaria); font-family: var(--fonte-titulo); margin-bottom: 0.75rem; }
 .passos strong { display: block; font-family: var(--fonte-titulo); font-weight: 500; font-size: 1.15rem; color: var(--cor-primaria); }
 
 .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }

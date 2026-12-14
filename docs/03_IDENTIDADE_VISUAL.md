@@ -18,6 +18,7 @@ Evitar clichês: mandala literal, cérebro, quebra-cabeça, mão segurando plant
 | Primária (texto) | eucalipto escuro | `#46625D` | links, botões, texto colorido (contraste 6:1) |
 | Acento | lavanda | `#B7AFC8` | círculo do símbolo, detalhes finos; **nunca em texto** |
 | Neutro | linha | `#DDE3E1` | divisórias, bordas |
+Tons derivados da lavanda (14/12/2026, opção A): faixas `#ECE9F2`, números dos passos `#DDD8E8`, cartões sobre faixa `#F8F7FA`. Lavanda continua fora de texto.
 Contraste: texto/fundo 12,4:1. `#6E8C87` sobre o fundo é 3,3:1 → só decoração ou texto ≥ 24px; para links use `#46625D`.
 
 ## Tipografia (Google Fonts, gratuitas)

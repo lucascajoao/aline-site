@@ -5,6 +5,9 @@
   --cor-primaria: #46625D; /* eucalipto escuro: links, botões, texto colorido (6:1) */
   --cor-acento: #6E8C87;   /* eucalipto: só bordas e detalhes (3,3:1, não usar em texto pequeno) */
   --cor-lavanda: #B7AFC8;  /* círculo do símbolo, detalhes finos; nunca em texto */
+  --cor-lavanda-clara: #ECE9F2;  /* faixas de seção (derivada da lavanda) */
+  --cor-lavanda-media: #DDD8E8;  /* fundo dos números dos passos */
+  --cor-cartao-lavanda: #F8F7FA; /* cartões sobre faixa lavanda */
   --cor-neutra: #DDE3E1;   /* linha: divisórias, bordas, faixas */
   --cor-escura: #22302E;   /* fundo do rodapé */
 
